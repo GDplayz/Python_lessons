@@ -1,0 +1,576 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/GDplayz/Python_lessons/blob/main/GDplayz_lesson_14\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "gRO6qpTOsQ"
+      },
+      "source": [
+        "# Lesson 14: Dictionaries About Real Life, and Meet **Functions** 🛠️\n",
+        "\n",
+        "This lesson has **8 problems** in three parts:\n",
+        "\n",
+        "- **Problems 1–3** — quick warm-ups with dictionaries (creating, adding/removing, modifying).\n",
+        "- **Problems 4–6** — build dictionaries and lists of dictionaries about **real things you love**! You'll go to the web to grab image links for your favorite game, songs, and places.\n",
+        "- **Problems 7–8** — something brand new: **writing your own functions**!\n",
+        "\n",
+        "**Before you start:** run the setup cell below — it loads the tool we need to show pictures in Problems 4–6."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "yWhn3wqXNj",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "06eaa487-c5c6-4168-c30c-a0460de50eb2"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Setup done. Ready to go! 🚀\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Setup — run this cell once before starting.\n",
+        "from IPython.display import Image, display\n",
+        "\n",
+        "print(\"Setup done. Ready to go! 🚀\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "IPkOhufm8z"
+      },
+      "source": [
+        "## Problem 1\n",
+        "\n",
+        "**Description:** Create a dictionary called `mars_dict` with information about the planet Mars. Unlike the simple dictionaries you've made before, this one has **7 key-value pairs with lots of different value types** — strings, numbers, a true/false value, and even a **list** as one of the values.\n",
+        "\n",
+        "Use these exact 7 key-value pairs:\n",
+        "- `\"name\"` → the string `\"Mars\"`\n",
+        "- `\"position_from_sun\"` → the whole number `4` (Mars is the 4th planet from the Sun)\n",
+        "- `\"diameter_km\"` → the whole number `6779` (its diameter in kilometers)\n",
+        "- `\"has_water\"` → the boolean `True` (frozen water exists at the poles)\n",
+        "- `\"average_temp_celsius\"` → the whole number `-63` (it's cold on Mars!)\n",
+        "- `\"moons\"` → a **list** of two strings: `\"Phobos\"` and `\"Deimos\"`\n",
+        "- `\"day_length_hours\"` → the decimal number `24.6`\n",
+        "\n",
+        "**Hint:**\n",
+        "- Curly braces `{` and `}` surround the whole dictionary. Each pair is on its own line as `\"key\": value,`.\n",
+        "- The value types matter! Strings need quotes. Whole numbers and decimals do not. `True` is written with a capital T and **no** quotes (it's a boolean, not a string). Negative numbers use a minus sign, like `-63`.\n",
+        "- The `\"moons\"` value is a **list**, so it uses square brackets `[ ... ]` with each moon name in quotes, separated by a comma.\n",
+        "\n",
+        "**Your Result should have:**\n",
+        "```python\n",
+        "mars_dict = {\n",
+        "  'name': 'Mars',\n",
+        "  'position_from_sun': 4,\n",
+        "  'diameter_km': 6779,\n",
+        "  'has_water': True,\n",
+        "  'average_temp_celsius': -63,\n",
+        "  'moons': ['Phobos', 'Deimos'],\n",
+        "  'day_length_hours': 24.6\n",
+        "}\n",
+        "```"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "9BL2QgKNlf"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 1 here\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "2FmCnXFgYf"
+      },
+      "source": [
+        "## Problem 2\n",
+        "\n",
+        "**Description:** You're the coach of a basketball team, and your current 5-player roster is stored in `roster_dict` (each **key** is a player's name and each **value** is their jersey number). It's time for changes: **three new players are joining** and **two players are leaving**.\n",
+        "\n",
+        "Do all **five changes** in the code cell below:\n",
+        "\n",
+        "**Add these 3 new players:**\n",
+        "1. `\"Noah Kim\"` with jersey number `9`\n",
+        "2. `\"Zoe Anderson\"` with jersey number `14`\n",
+        "3. `\"Jamal Wright\"` with jersey number `21`\n",
+        "\n",
+        "**Remove these 2 players who are leaving:**\n",
+        "4. Remove `\"Diego Santos\"`\n",
+        "5. Remove `\"Emma Kowalski\"`\n",
+        "\n",
+        "Do NOT touch the other 3 players (Aaliyah Chen, Marcus Rivera, Priya Patel) — they stay on the team. After all 5 changes, the team should have exactly 6 players.\n",
+        "\n",
+        "**Hint:**\n",
+        "- To **add** a new player, use `roster_dict[\"Player Name\"] = jersey_number`.\n",
+        "- To **remove** a player, use `del roster_dict[\"Player Name\"]`.\n",
+        "- Order doesn't matter — do the additions and removals in any order you like.\n",
+        "\n",
+        "**Your Result should have:**\n",
+        "```python\n",
+        "roster_dict = {\n",
+        "  'Aaliyah Chen': 7,\n",
+        "  'Marcus Rivera': 23,\n",
+        "  'Priya Patel': 18,\n",
+        "  'Noah Kim': 9,\n",
+        "  'Zoe Anderson': 14,\n",
+        "  'Jamal Wright': 21\n",
+        "}\n",
+        "```\n",
+        "(The exact order of the keys in the printout might vary. What matters is which 6 players are in it and their jersey numbers.)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "rbThGfDQHC"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 2 here\n",
+        "roster_dict = {\n",
+        "  \"Aaliyah Chen\":  7,\n",
+        "  \"Marcus Rivera\": 23,\n",
+        "  \"Diego Santos\":  11,\n",
+        "  \"Emma Kowalski\": 4,\n",
+        "  \"Priya Patel\":   18\n",
+        "}\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "EBKfDo16ei"
+      },
+      "source": [
+        "## Problem 3\n",
+        "\n",
+        "**Description:** A restaurant is updating its menu prices. The dictionary `menu_dict` has 6 dishes as keys and their current prices as values (in dollars, as decimals).\n",
+        "\n",
+        "You need to **change 4 prices** in the following ways. Do NOT add any new dishes and do NOT remove any — the menu should still have exactly the same 6 dishes when you're done.\n",
+        "\n",
+        "1. `\"cheeseburger\"` → change from `8.50` to `9.75` (ingredients cost more now)\n",
+        "2. `\"chicken_salad\"` → change from `9.00` to `10.50` (added avocado to the salad)\n",
+        "3. `\"pizza_slice\"` → change from `4.75` to `5.00` (rounded up for easier payment)\n",
+        "4. `\"brownie\"` → change from `3.25` to `2.75` (put brownies on sale!)\n",
+        "\n",
+        "The other two dishes (`\"veggie_wrap\"` and `\"iced_tea\"`) keep their prices — don't touch them.\n",
+        "\n",
+        "**Hint:**\n",
+        "- To change a value that already exists, use the same syntax as adding a new one: `menu_dict[\"dish_name\"] = new_price`. Since the key is already there, Python replaces the value.\n",
+        "- Prices are **decimals**, so write them with a decimal point, like `9.75` (no quotes).\n",
+        "- Do this once per dish that changes. That's 4 lines total.\n",
+        "\n",
+        "**Your Result should have:**\n",
+        "```python\n",
+        "menu_dict = {\n",
+        "  'cheeseburger': 9.75,\n",
+        "  'veggie_wrap': 7.25,\n",
+        "  'chicken_salad': 10.5,\n",
+        "  'pizza_slice': 5.0,\n",
+        "  'iced_tea': 2.5,\n",
+        "  'brownie': 2.75\n",
+        "}\n",
+        "```\n",
+        "Notice that `5.00` prints as `5.0` and `10.50` prints as `10.5` — Python drops trailing zeros in decimals. That's normal and OK!"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "RJbR6AvJ6q"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 3 here\n",
+        "menu_dict = {\n",
+        "  \"cheeseburger\":  8.50,\n",
+        "  \"veggie_wrap\":   7.25,\n",
+        "  \"chicken_salad\": 9.00,\n",
+        "  \"pizza_slice\":   4.75,\n",
+        "  \"iced_tea\":      2.50,\n",
+        "  \"brownie\":       3.25\n",
+        "}\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "slMDpyct8K"
+      },
+      "source": [
+        "---\n",
+        "\n",
+        "## 🌟 Time to Make It Personal!\n",
+        "\n",
+        "The next 3 problems are **open-ended** — you get to pick what they're about! You'll build dictionaries with information about your **favorite game**, your **favorite songs**, and **places you want to visit**. Each one will also show a picture!\n",
+        "\n",
+        "**How to find an image link (do this before you start Problem 4):**\n",
+        "1. Open a new browser tab and go to a good picture source. These work well:\n",
+        "   - **Wikipedia** (`en.wikipedia.org`) — search for anything, then use the main picture on the page. Most reliable!\n",
+        "   - **Openverse** (`openverse.org`) — free-to-use pictures from around the web.\n",
+        "   - **Wikimedia Commons** (`commons.wikimedia.org`) — free pictures on any topic.\n",
+        "2. Once you find a picture you like, **right-click** on it and choose **\"Copy image address\"** (or \"Copy image link\").\n",
+        "3. Paste it into your code between quotation marks.\n",
+        "\n",
+        "**Important:** the link must end in `.png`, `.jpg`, `.jpeg`, `.gif`, or `.svg`. If it doesn't, it's a webpage link, not an image link — keep looking!"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "r6wpcjmo2q"
+      },
+      "source": [
+        "## Problem 4\n",
+        "\n",
+        "**Description:** Create a dictionary called `my_youtuber_dict` about your **favorite YouTuber** (or YouTube channel). It needs exactly these 4 keys:\n",
+        "- `\"name\"` → the YouTuber's channel name (a string)\n",
+        "- `\"main_topic\"` → what their videos are usually about (a string) — like `\"gaming\"`, `\"science\"`, `\"cooking\"`, `\"vlogs\"`, `\"music\"`, etc.\n",
+        "- `\"subscriber_count\"` → roughly how many subscribers they have (a **whole number**, no commas!) — an estimate is fine; you can round.\n",
+        "- `\"image_url\"` → an image link (a string ending in `.png`, `.jpg`, `.gif`, or `.svg`), usually the channel's logo or avatar\n",
+        "\n",
+        "Once your dictionary is ready, run the **next cell** to see your YouTuber's info and picture appear! 📺\n",
+        "\n",
+        "**Hint:**\n",
+        "- Three of the values are strings (need quotes), but `\"subscriber_count\"` is a **whole number** — no quotes and no commas. So write `5000000`, NOT `\"5,000,000\"`.\n",
+        "- To find an image link, search the YouTuber's name on Wikipedia. If they have a Wikipedia page, the picture at the top of it is a great choice — right-click and choose \"Copy image address.\"\n",
+        "- If your favorite YouTuber isn't on Wikipedia, try searching for their name on `openverse.org` for a hot-linkable picture.\n",
+        "- Subscriber counts change all the time — any recent estimate is fine.\n",
+        "\n",
+        "**Your Result should have:** A dictionary with 4 key-value pairs, all keys spelled exactly as above. When you run the next cell, you should see the YouTuber's name, main topic, subscriber count, and picture. 🔥"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "pL4sVwIK6U"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 4 here\n",
+        "my_youtuber_dict ="
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "F0wx7HVt4L",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 211
+        },
+        "outputId": "2cd2064b-a1fc-4b28-b9a6-5fcd97efe714"
+      },
+      "outputs": [
+        {
+          "output_type": "error",
+          "ename": "NameError",
+          "evalue": "name 'my_youtuber_dict' is not defined",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mNameError\u001b[0m                                 Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_716/2617317397.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m      1\u001b[0m \u001b[0;31m# 📺 YouTuber display — already written for you. Just run this cell.\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m----> 2\u001b[0;31m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"📺\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mmy_youtuber_dict\u001b[0m\u001b[0;34m[\u001b[0m\u001b[0;34m\"name\"\u001b[0m\u001b[0;34m]\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m      3\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"Makes videos about:\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mmy_youtuber_dict\u001b[0m\u001b[0;34m[\u001b[0m\u001b[0;34m\"main_topic\"\u001b[0m\u001b[0;34m]\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      4\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"Subscribers:\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mmy_youtuber_dict\u001b[0m\u001b[0;34m[\u001b[0m\u001b[0;34m\"subscriber_count\"\u001b[0m\u001b[0;34m]\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      5\u001b[0m \u001b[0mdisplay\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mImage\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0murl\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mmy_youtuber_dict\u001b[0m\u001b[0;34m[\u001b[0m\u001b[0;34m\"image_url\"\u001b[0m\u001b[0;34m]\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mNameError\u001b[0m: name 'my_youtuber_dict' is not defined"
+          ]
+        }
+      ],
+      "source": [
+        "# 📺 YouTuber display — already written for you. Just run this cell.\n",
+        "print(\"📺\", my_youtuber_dict[\"name\"])\n",
+        "print(\"Makes videos about:\", my_youtuber_dict[\"main_topic\"])\n",
+        "print(\"Subscribers:\", my_youtuber_dict[\"subscriber_count\"])\n",
+        "display(Image(url=my_youtuber_dict[\"image_url\"]))"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "p5DvqgmQiq"
+      },
+      "source": [
+        "## Problem 5\n",
+        "\n",
+        "**Description:** Now let's build a **playlist**! This time you'll make a **list of dictionaries** — a list where each item is a dictionary about one song.\n",
+        "\n",
+        "Create a list called `my_playlist` that contains **exactly 3 song dictionaries**. Each song dictionary needs exactly these 4 keys:\n",
+        "- `\"title\"` → the song's name (a string)\n",
+        "- `\"artist\"` → who performs it (a string)\n",
+        "- `\"album\"` → the album it's from (a string)\n",
+        "- `\"image_url\"` → an image link (usually the album cover)\n",
+        "\n",
+        "Once your list is ready, run the **next cell** — it loops through all 3 songs and shows each one's info and album cover! 🎵\n",
+        "\n",
+        "**Hint:**\n",
+        "- The outer thing is a **list**, so it uses square brackets: `my_playlist = [ ... ]`.\n",
+        "- Inside those brackets, each item is a **dictionary** in curly braces `{ ... }`, and the dictionaries are separated by commas.\n",
+        "- For each song, search Wikipedia for the album name to find the album cover picture. Right-click and \"Copy image address.\"\n",
+        "\n",
+        "**Your Result should have:** A list of 3 dictionaries. When you run the next cell, you should see 3 songs, each with its title, artist, album name, and album cover picture. 🎶"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "BHxWpwAhnj"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 5 here\n",
+        "my_playlist ="
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "SjPnOOv5OI"
+      },
+      "outputs": [],
+      "source": [
+        "# 🎵 Playlist display — already written for you. Just run this cell.\n",
+        "for song in my_playlist:\n",
+        "    print(\"🎵\", song[\"title\"], \"—\", song[\"artist\"])\n",
+        "    print(\"From album:\", song[\"album\"])\n",
+        "    display(Image(url=song[\"image_url\"]))\n",
+        "    print()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "czqD51dQ5H"
+      },
+      "source": [
+        "## Problem 6\n",
+        "\n",
+        "**Description:** Now build a **travel wishlist**! Make a list called `my_travel_list` with **exactly 3 dictionaries**. Each one is a place you'd love to visit someday. Every place dictionary needs exactly these 4 keys:\n",
+        "- `\"name\"` → the name of the place (a string) — like `\"Kyoto\"`, `\"Grand Canyon\"`, `\"Machu Picchu\"`\n",
+        "- `\"country\"` → the country it's in (a string)\n",
+        "- `\"fun_fact\"` → something cool about that place (a string) — anything you find interesting!\n",
+        "- `\"image_url\"` → an image link showing what the place looks like\n",
+        "\n",
+        "Once your list is ready, run the **next cell** to see each place with its picture and fun fact! 📍\n",
+        "\n",
+        "**Hint:**\n",
+        "- Just like Problem 5, the outer thing is a list `[ ... ]` and each item inside is a dictionary `{ ... }`, separated by commas.\n",
+        "- Search Wikipedia for the place's name to find a great picture at the top of the article. Right-click and \"Copy image address.\"\n",
+        "- Your fun fact can be anything from Wikipedia or something you already know — it just needs to be a string.\n",
+        "\n",
+        "**Your Result should have:** A list of 3 dictionaries. When you run the next cell, you should see 3 places, each with its name, country, fun fact, and a picture. 🌍"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "f1A82Z5eXs"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 6 here\n",
+        "my_travel_list ="
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "ixKaBWEGs8"
+      },
+      "outputs": [],
+      "source": [
+        "# 📍 Travel wishlist display — already written for you. Just run this cell.\n",
+        "for place in my_travel_list:\n",
+        "    print(\"📍\", place[\"name\"], \"—\", place[\"country\"])\n",
+        "    print(\"Fun fact:\", place[\"fun_fact\"])\n",
+        "    display(Image(url=place[\"image_url\"]))\n",
+        "    print()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "pQOa9o9531"
+      },
+      "source": [
+        "---\n",
+        "\n",
+        "## 🛠️ Something Brand New: **Functions**!\n",
+        "\n",
+        "Up to now, all your code has run **top to bottom**, one line at a time. But often, you want to reuse a piece of code many times without writing it over and over. That's what a **function** is: it's a chunk of code you give a **name** to, so you can use it whenever you want.\n",
+        "\n",
+        "Here's the shape of a function:\n",
+        "```python\n",
+        "def function_name():\n",
+        "    # code goes here (make sure to indent!)\n",
+        "    print(\"Something happens.\")\n",
+        "```\n",
+        "\n",
+        "To actually **run** the code inside, you have to **call** the function by writing its name with parentheses:\n",
+        "```python\n",
+        "function_name()\n",
+        "```\n",
+        "\n",
+        "Some functions take **inputs** (called **parameters**), which let you customize what they do:\n",
+        "```python\n",
+        "def greet(name):\n",
+        "    print(\"Hi, \" + name + \"!\")\n",
+        "\n",
+        "greet(\"Sam\")     # prints \"Hi, Sam!\"\n",
+        "greet(\"Priya\")   # prints \"Hi, Priya!\"\n",
+        "```\n",
+        "\n",
+        "Let's write your first two functions! 🎉"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "yBv6bi7YR8"
+      },
+      "source": [
+        "## Problem 7\n",
+        "\n",
+        "**Description:** This problem has **two parts** — a function with **no parameters**, and one with **one parameter**.\n",
+        "\n",
+        "**Part A — no parameters.** Write a function called `hello_world` that takes no parameters. When called, it should just print out the string `Hello, world!`. Then **call** it once so it runs.\n",
+        "\n",
+        "**Part B — one parameter.** Write a function called `print_name` that takes **one parameter** called `name`. When called, it should print out `Hello, ` followed by whatever name was passed in, followed by an exclamation mark. For example, `print_name(\"Sam\")` should print `Hello, Sam!`. Then call it **twice**: once with your own name, and once with a different name.\n",
+        "\n",
+        "**Hint:**\n",
+        "- Start with `def function_name():` (empty parentheses for no parameters) or `def function_name(name):` (name in parentheses for one parameter).\n",
+        "- Everything inside the function must be **indented** (usually 4 spaces or 1 tab).\n",
+        "- After defining the function, call it on a new line **without** the `def` keyword: `hello_world()` or `print_name(\"Sam\")`.\n",
+        "- To combine text and a variable in a print, use `+`: `print(\"Hello, \" + name + \"!\")`.\n",
+        "\n",
+        "**Your Result should have:** Three lines printed — `Hello, world!`, then `Hello, ` followed by your name, then `Hello, ` followed by another name."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "GZB3eBJXAQ"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 7 here\n",
+        "\n",
+        "# Part A: hello_world function\n",
+        "def hello_world():\n",
+        "\n",
+        "\n",
+        "# Call hello_world so it actually runs:\n",
+        "\n",
+        "\n",
+        "\n",
+        "# Part B: print_name function with one parameter\n",
+        "def print_name(name):\n",
+        "\n",
+        "\n",
+        "# Call print_name twice, with two different names:\n",
+        "\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "8zmb1DyGhn"
+      },
+      "source": [
+        "## Problem 8\n",
+        "\n",
+        "**Description:** Write a function called `describe_pet` that takes **two parameters** — `name` and `species` (both strings). When called, it should print a sentence like this:\n",
+        "\n",
+        "```\n",
+        "My pet is named <name> and it's a <species>.\n",
+        "```\n",
+        "\n",
+        "For example, `describe_pet(\"Whiskers\", \"cat\")` should print:\n",
+        "```\n",
+        "My pet is named Whiskers and it's a cat.\n",
+        "```\n",
+        "\n",
+        "Then, **call** `describe_pet` **three times** with three different pets. You can use any name and species you like — real pets, made-up pets, whatever you want!\n",
+        "\n",
+        "**Hint:**\n",
+        "- The function definition starts with `def describe_pet(name, species):` — note the two parameters, separated by a comma.\n",
+        "- Inside the function, use `+` to combine text and the two parameters into one big string, then pass that to `print`.\n",
+        "- When you call the function, put the two values in parentheses: `describe_pet(\"Rex\", \"dog\")`. The order matters — first goes into `name`, second goes into `species`.\n",
+        "\n",
+        "**Your Result should have:** Three sentences printed, each about a different pet. Something like:\n",
+        "```\n",
+        "My pet is named Whiskers and it's a cat.\n",
+        "My pet is named Rex and it's a dog.\n",
+        "My pet is named Bubbles and it's a goldfish.\n",
+        "```\n",
+        "(Your names and species can be anything!)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "op1pf1IbPQ"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 8 here\n",
+        "\n",
+        "# Define the describe_pet function with two parameters:\n",
+        "def describe_pet(name, species):\n",
+        "\n",
+        "\n",
+        "# Call describe_pet three times with three different pets:\n",
+        "\n"
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python",
+      "version": "3.x"
+    },
+    "colab": {
+      "provenance": [],
+      "include_colab_link": true
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
