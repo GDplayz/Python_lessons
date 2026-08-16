@@ -1,0 +1,465 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/GDplayz/Python_lessons/blob/main/GDplayz_Lesson_15\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "7aTj9b2Q19"
+      },
+      "source": [
+        "# Lesson 15: Dictionaries — Practice with Auto-Checkers 🧪\n",
+        "\n",
+        "This lesson has **5 dictionary problems** that will help you practice the fundamentals: creating dictionaries, modifying values, adding and removing items, and building **lists of dictionaries** and **dictionaries that contain lists**.\n",
+        "\n",
+        "**What's different this time:** each problem comes with an **auto-checker**! After you build your answer, you pass it to a function like `check_problem_1(...)` and it tells you right away if it's correct — or, if not, gives you a hint about what to fix.\n",
+        "\n",
+        "**Before you start:** run the setup cell below — it loads all 5 checker functions."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## MAKE SURE TO RUN THIS BEFORE YOU START CODING"
+      ],
+      "metadata": {
+        "id": "3H1IYrFnRpN1"
+      }
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "ouRrqo12Xn",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "67f41701-5500-4b60-e16b-b42a03cfdce7"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Setup done. All 5 checker functions are loaded. 🚀\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Setup — run this cell once before starting.\n",
+        "# This loads the 5 auto-checker functions you'll use in each problem.\n",
+        "\n",
+        "def _pass(n):\n",
+        "    print(\"✅ Problem \" + str(n) + \" passed! Your answer looks correct. Great job! 🎉\")\n",
+        "\n",
+        "def _fail(n, msg):\n",
+        "    print(\"❌ Problem \" + str(n) + \" not quite there. \" + msg)\n",
+        "\n",
+        "\n",
+        "def check_problem_1(bakery_dict):\n",
+        "    n = 1\n",
+        "    if not isinstance(bakery_dict, dict):\n",
+        "        return _fail(n, \"Your answer should be a dictionary, but you passed in a \" + type(bakery_dict).__name__ + \".\")\n",
+        "    required = {\n",
+        "        \"name\":        (str,   \"a string, like the name of the bakery item\"),\n",
+        "        \"price\":       ((int, float), \"a number (with or without decimals)\"),\n",
+        "        \"calories\":    (int,   \"a whole number\"),\n",
+        "        \"gluten_free\": (bool,  \"True or False\"),\n",
+        "        \"ingredients\": (list,  'a list of strings, like [\"flour\", \"sugar\"]'),\n",
+        "    }\n",
+        "    for key, (t, hint) in required.items():\n",
+        "        if key not in bakery_dict:\n",
+        "            return _fail(n, 'Your dictionary is missing the key \"' + key + '\". Add it as a key-value pair.')\n",
+        "    for key, (t, hint) in required.items():\n",
+        "        val = bakery_dict[key]\n",
+        "        if t is bool and not isinstance(val, bool):\n",
+        "            return _fail(n, 'The value for \"' + key + '\" should be ' + hint + \", but you have a \" + type(val).__name__ + \".\")\n",
+        "        if t is int and (not isinstance(val, int) or isinstance(val, bool)):\n",
+        "            return _fail(n, 'The value for \"' + key + '\" should be ' + hint + \", but you have a \" + type(val).__name__ + \".\")\n",
+        "        if t not in (bool, int) and not isinstance(val, t):\n",
+        "            return _fail(n, 'The value for \"' + key + '\" should be ' + hint + \", but you have a \" + type(val).__name__ + \".\")\n",
+        "    ing = bakery_dict[\"ingredients\"]\n",
+        "    if len(ing) < 3:\n",
+        "        return _fail(n, 'Your \"ingredients\" list needs at least 3 items, but it only has ' + str(len(ing)) + \".\")\n",
+        "    for item in ing:\n",
+        "        if not isinstance(item, str):\n",
+        "            return _fail(n, 'Every item inside \"ingredients\" should be a string (in quotation marks).')\n",
+        "    if bakery_dict[\"name\"].strip().lower() != \"cinnamon roll\":\n",
+        "        return _fail(n, 'The value for \"name\" should be \"Cinnamon Roll\" (the item this problem is about), but yours is \"' + bakery_dict[\"name\"] + '\".')\n",
+        "    return _pass(n)\n",
+        "\n",
+        "\n",
+        "def check_problem_2(weather_dict):\n",
+        "    n = 2\n",
+        "    if not isinstance(weather_dict, dict):\n",
+        "        return _fail(n, \"Your answer should be a dictionary, but you passed in a \" + type(weather_dict).__name__ + \".\")\n",
+        "    expected = {\"monday\": 68, \"tuesday\": 75, \"wednesday\": 62, \"thursday\": 80, \"friday\": 58}\n",
+        "    if set(weather_dict.keys()) != set(expected.keys()):\n",
+        "        missing = set(expected) - set(weather_dict)\n",
+        "        extra   = set(weather_dict) - set(expected)\n",
+        "        if missing:\n",
+        "            return _fail(n, \"Your dictionary is missing these days: \" + str(sorted(missing)) + \".\")\n",
+        "        return _fail(n, \"Your dictionary has extra keys that shouldn't be there: \" + str(sorted(extra)) + \". Don't add new keys — only change existing values.\")\n",
+        "    for day, target in expected.items():\n",
+        "        if weather_dict[day] != target:\n",
+        "            return _fail(n, 'The value for \"' + day + '\" should be ' + str(target) + \", but yours is \" + str(weather_dict[day]) + \".\")\n",
+        "    return _pass(n)\n",
+        "\n",
+        "\n",
+        "def check_problem_3(shop_dict):\n",
+        "    n = 3\n",
+        "    if not isinstance(shop_dict, dict):\n",
+        "        return _fail(n, \"Your answer should be a dictionary, but you passed in a \" + type(shop_dict).__name__ + \".\")\n",
+        "    expected = {\"road_bike\": 4, \"mountain_bike\": 6, \"helmet\": 12, \"bike_lock\": 15, \"water_bottle\": 20, \"reflector\": 25}\n",
+        "    should_be_gone = {\"training_wheels\", \"handlebar_tape\"}\n",
+        "    if set(shop_dict.keys()) != set(expected.keys()):\n",
+        "        gone_but_present = should_be_gone & set(shop_dict)\n",
+        "        if gone_but_present:\n",
+        "            return _fail(n, \"These items were sold out and should be deleted: \" + str(sorted(gone_but_present)) + \". Use `del`.\")\n",
+        "        missing = set(expected) - set(shop_dict)\n",
+        "        if missing:\n",
+        "            return _fail(n, \"Your dictionary is missing these items: \" + str(sorted(missing)) + \". Did you forget to add one?\")\n",
+        "        extra = set(shop_dict) - set(expected)\n",
+        "        return _fail(n, \"Your dictionary has unexpected keys: \" + str(sorted(extra)) + \".\")\n",
+        "    for k, v in expected.items():\n",
+        "        if shop_dict[k] != v:\n",
+        "            return _fail(n, 'The value for \"' + k + '\" should be ' + str(v) + \", but yours is \" + str(shop_dict[k]) + \".\")\n",
+        "    return _pass(n)\n",
+        "\n",
+        "\n",
+        "def check_problem_4(fish_list):\n",
+        "    n = 4\n",
+        "    if not isinstance(fish_list, list):\n",
+        "        return _fail(n, \"Your answer should be a LIST, but you passed in a \" + type(fish_list).__name__ + \".\")\n",
+        "    if len(fish_list) != 3:\n",
+        "        return _fail(n, \"Your list should have exactly 3 fish dictionaries, but it has \" + str(len(fish_list)) + \".\")\n",
+        "    required = {\n",
+        "        \"name\":    (str, \"a string, the fish's name\"),\n",
+        "        \"species\": (str, \"a string, the fish's species\"),\n",
+        "        \"color\":   (str, \"a string describing the color\"),\n",
+        "        \"size_cm\": ((int, float), \"a number, the fish's size in centimeters\"),\n",
+        "    }\n",
+        "    for i, fish in enumerate(fish_list, 1):\n",
+        "        if not isinstance(fish, dict):\n",
+        "            return _fail(n, \"Fish #\" + str(i) + \" in your list should be a dictionary, but it's a \" + type(fish).__name__ + \".\")\n",
+        "        for key, (t, hint) in required.items():\n",
+        "            if key not in fish:\n",
+        "                return _fail(n, \"Fish #\" + str(i) + ' is missing the key \"' + key + '\".')\n",
+        "            val = fish[key]\n",
+        "            if t is int and (not isinstance(val, int) or isinstance(val, bool)):\n",
+        "                return _fail(n, \"In fish #\" + str(i) + ', the value for \"' + key + '\" should be ' + hint + \".\")\n",
+        "            if t not in (bool, int) and not isinstance(val, t):\n",
+        "                return _fail(n, \"In fish #\" + str(i) + ', the value for \"' + key + '\" should be ' + hint + \", but you have a \" + type(val).__name__ + \".\")\n",
+        "    return _pass(n)\n",
+        "\n",
+        "\n",
+        "def check_problem_5(party_dict):\n",
+        "    n = 5\n",
+        "    if not isinstance(party_dict, dict):\n",
+        "        return _fail(n, \"Your answer should be a dictionary, but you passed in a \" + type(party_dict).__name__ + \".\")\n",
+        "    required_top = {\n",
+        "        \"host_name\": (str, \"a string, the name of the person having the party\"),\n",
+        "        \"date\":      (str, 'a string, like \"2025-08-15\"'),\n",
+        "        \"theme\":     (str, \"a string, the theme of the party\"),\n",
+        "        \"guests\":    (list, \"a LIST of guest dictionaries\"),\n",
+        "    }\n",
+        "    for key, (t, hint) in required_top.items():\n",
+        "        if key not in party_dict:\n",
+        "            return _fail(n, 'Your dictionary is missing the top-level key \"' + key + '\".')\n",
+        "        if not isinstance(party_dict[key], t):\n",
+        "            return _fail(n, 'The value for \"' + key + '\" should be ' + hint + \", but you have a \" + type(party_dict[key]).__name__ + \".\")\n",
+        "    guests = party_dict[\"guests\"]\n",
+        "    if len(guests) != 3:\n",
+        "        return _fail(n, '\"guests\" should be a list of exactly 3 guest dictionaries, but yours has ' + str(len(guests)) + \".\")\n",
+        "    guest_req = {\n",
+        "        \"name\": (str, \"a string, the guest's name\"),\n",
+        "        \"age\":  (int, \"a whole number, the guest's age\"),\n",
+        "        \"gift\": (str, \"a string describing the gift they brought\"),\n",
+        "    }\n",
+        "    for i, g in enumerate(guests, 1):\n",
+        "        if not isinstance(g, dict):\n",
+        "            return _fail(n, \"Guest #\" + str(i) + ' inside \"guests\" should be a dictionary, but it\\'s a ' + type(g).__name__ + \".\")\n",
+        "        for key, (t, hint) in guest_req.items():\n",
+        "            if key not in g:\n",
+        "                return _fail(n, \"Guest #\" + str(i) + ' is missing the key \"' + key + '\".')\n",
+        "            val = g[key]\n",
+        "            if t is int and (not isinstance(val, int) or isinstance(val, bool)):\n",
+        "                return _fail(n, \"In guest #\" + str(i) + ', the value for \"' + key + '\" should be ' + hint + \".\")\n",
+        "            if not isinstance(val, t) and t is not int:\n",
+        "                return _fail(n, \"In guest #\" + str(i) + ', the value for \"' + key + '\" should be ' + hint + \", but you have a \" + type(val).__name__ + \".\")\n",
+        "    return _pass(n)\n",
+        "\n",
+        "\n",
+        "print(\"Setup done. All 5 checker functions are loaded. 🚀\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "5FoCAeJwJ5"
+      },
+      "source": [
+        "## Problem 1\n",
+        "\n",
+        "**Description:** Create a dictionary called `bakery_dict` that describes a **Cinnamon Roll** from a bakery. Your dictionary must have exactly these 5 keys, with values of the right types:\n",
+        "- `\"name\"` → the string `\"Cinnamon Roll\"` (this exact name)\n",
+        "- `\"price\"` → a number, either whole or with decimals (like `4.50`)\n",
+        "- `\"calories\"` → a whole number\n",
+        "- `\"gluten_free\"` → either `True` or `False` (a boolean)\n",
+        "- `\"ingredients\"` → a **list** of at least 3 strings, each one an ingredient name\n",
+        "\n",
+        "For the calories, price, and ingredient list, you can pick reasonable values — the checker just makes sure the shape is right.\n",
+        "\n",
+        "**Hint:**\n",
+        "- Wrap the whole dictionary in curly braces `{ }`, with each pair on its own line as `\"key\": value,`.\n",
+        "- Strings need quotation marks. Numbers don't. `True`/`False` are booleans (capital first letter, no quotes).\n",
+        "- The `\"ingredients\"` value is a **list**, so it uses square brackets `[ ]` with each ingredient in quotes and separated by commas.\n",
+        "\n",
+        "**Your Result should be:** A dictionary with **5 key-value pairs**. The `\"name\"` value must be `\"Cinnamon Roll\"`. The other values (price, calories, gluten-free status, and ingredient list) can be anything reasonable as long as they have the right type."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "Oz19E6bik6"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 1 here\n",
+        "bakery_dict =\n",
+        "\n",
+        "\n",
+        "# Run this last line to check your answer:\n",
+        "check_problem_1(bakery_dict)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "QSrE2ghcD0"
+      },
+      "source": [
+        "## Problem 2\n",
+        "\n",
+        "**Description:** A weather station recorded the high temperature (in degrees Fahrenheit) for each weekday. The dictionary `weather_dict` is already given to you. But three of the numbers need to be **updated** because of measurement errors!\n",
+        "\n",
+        "**Change these 3 values** (do not add or remove any keys):\n",
+        "1. `\"tuesday\"` → change from `70` to `75`\n",
+        "2. `\"thursday\"` → change from `74` to `80`\n",
+        "3. `\"friday\"` → change from `66` to `58`\n",
+        "\n",
+        "Do NOT touch `\"monday\"` or `\"wednesday\"` — they stay the same.\n",
+        "\n",
+        "**Hint:**\n",
+        "- To change an existing value, use `weather_dict[\"day_name\"] = new_number`.\n",
+        "- Since the key is already there, Python just replaces the old value.\n",
+        "- Do this three times, one per day that changes.\n",
+        "\n",
+        "**Your Result should be:** A dictionary with the same **5 weekday keys** (`monday` through `friday`) — no added or removed keys — where Tuesday, Thursday, and Friday have their updated values, and Monday and Wednesday keep their original values."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "IyFl6votZt",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "343623c3-f919-4a62-ca7f-91cbfd51a78a"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "❌ Problem 2 not quite there. The value for \"tuesday\" should be 75, but yours is 70.\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Your code for Problem 2 here\n",
+        "weather_dict = {\n",
+        "  \"monday\":    68,\n",
+        "  \"tuesday\":   70,\n",
+        "  \"wednesday\": 62,\n",
+        "  \"thursday\":  74,\n",
+        "  \"friday\":    66\n",
+        "}\n",
+        "# Update the 3 values below:\n",
+        "\n",
+        "\n",
+        "\n",
+        "# Run this last line to check your answer:\n",
+        "check_problem_2(weather_dict)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "4uBe4XDhEx"
+      },
+      "source": [
+        "## Problem 3\n",
+        "\n",
+        "**Description:** You run a small bike shop. The dictionary `shop_dict` lists your current inventory — each **key** is an item name and each **value** is how many you have in stock. Some new items just came in, and some old items sold out.\n",
+        "\n",
+        "Do **all 4 changes** below:\n",
+        "\n",
+        "**Add these 2 new items:**\n",
+        "1. `\"water_bottle\"` with value `20`\n",
+        "2. `\"reflector\"` with value `25`\n",
+        "\n",
+        "**Delete these 2 sold-out items:**\n",
+        "3. Remove `\"training_wheels\"`\n",
+        "4. Remove `\"handlebar_tape\"`\n",
+        "\n",
+        "Do NOT touch the other 4 items (road_bike, mountain_bike, helmet, bike_lock) — they stay the same. After all 4 changes, your shop should have exactly 6 items.\n",
+        "\n",
+        "**Hint:**\n",
+        "- To **add**, use `shop_dict[\"new_item\"] = amount`.\n",
+        "- To **remove**, use `del shop_dict[\"item_name\"]`.\n",
+        "- You can do the changes in any order.\n",
+        "\n",
+        "**Your Result should be:** A dictionary with exactly **6 items**: `road_bike`, `mountain_bike`, `helmet`, `bike_lock`, `water_bottle`, and `reflector` — with the correct quantities. `training_wheels` and `handlebar_tape` should be gone."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "05Trc36jED"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 3 here\n",
+        "shop_dict = {\n",
+        "  \"road_bike\":       4,\n",
+        "  \"mountain_bike\":   6,\n",
+        "  \"helmet\":          12,\n",
+        "  \"bike_lock\":       15,\n",
+        "  \"training_wheels\": 3,\n",
+        "  \"handlebar_tape\":  8\n",
+        "}\n",
+        "# Add the 2 new items and delete the 2 sold-out items below:\n",
+        "\n",
+        "\n",
+        "\n",
+        "# Run this last line to check your answer:\n",
+        "check_problem_3(shop_dict)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "8cd0JCWKQp"
+      },
+      "source": [
+        "## Problem 4\n",
+        "\n",
+        "**Description:** Time to build a **list of dictionaries**! You're setting up a small aquarium and you need to record info about 3 fish. Create a **list** called `fish_list` that contains **exactly 3 fish dictionaries**. Each fish dictionary must have these 4 keys:\n",
+        "- `\"name\"` → a string, the fish's name (like `\"Bubbles\"`)\n",
+        "- `\"species\"` → a string, the type of fish (like `\"goldfish\"`)\n",
+        "- `\"color\"` → a string describing the color\n",
+        "- `\"size_cm\"` → a number (whole or decimal), the fish's size in centimeters\n",
+        "\n",
+        "You can pick any names, species, colors, and sizes you like — the checker just makes sure the shape is right.\n",
+        "\n",
+        "**Hint:**\n",
+        "- The outer thing is a **list**, so it uses square brackets: `fish_list = [ ... ]`.\n",
+        "- Inside those brackets, each item is a **dictionary** in curly braces `{ ... }`, and the dictionaries are separated by commas.\n",
+        "- Each dictionary has all 4 keys.\n",
+        "\n",
+        "**Your Result should be:** A list containing **3 dictionaries**, where each dictionary has all 4 keys (`name`, `species`, `color`, `size_cm`) with values of the right types."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "fauOxvMRKt"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 4 here\n",
+        "fish_list =\n",
+        "\n",
+        "\n",
+        "# Run this last line to check your answer:\n",
+        "check_problem_4(fish_list)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "YX33aPvyGi"
+      },
+      "source": [
+        "## Problem 5\n",
+        "\n",
+        "**Description:** Now let's flip it around: instead of a list of dictionaries, you'll make a **dictionary that contains a list of dictionaries** inside it. You're planning a birthday party!\n",
+        "\n",
+        "Create a dictionary called `party_dict` with exactly these 4 top-level keys:\n",
+        "- `\"host_name\"` → a string, the name of the person having the party\n",
+        "- `\"date\"` → a string, the date of the party (like `\"2025-08-15\"`)\n",
+        "- `\"theme\"` → a string describing the party theme (like `\"space explorers\"` or `\"pool party\"`)\n",
+        "- `\"guests\"` → a **list of exactly 3 guest dictionaries**. Each guest dictionary must have these 3 keys:\n",
+        "  - `\"name\"` → a string, the guest's name\n",
+        "  - `\"age\"` → a whole number, the guest's age\n",
+        "  - `\"gift\"` → a string describing the gift they brought\n",
+        "\n",
+        "You can pick any host name, date, theme, guest names, ages, and gifts you like — the checker just makes sure the shape is right.\n",
+        "\n",
+        "**Hint:**\n",
+        "- Start with `party_dict = { ... }` and fill in the 4 top-level pairs.\n",
+        "- The value for `\"guests\"` is a list, so use square brackets `[ ... ]`.\n",
+        "- Inside that list, each item is a dictionary `{ ... }` with 3 keys.\n",
+        "- So you'll have curly braces inside square brackets inside curly braces — count them carefully!\n",
+        "\n",
+        "**Your Result should be:** A dictionary with **4 top-level keys**. Three of the values are simple strings; the fourth (`\"guests\"`) is a list of **3 dictionaries**, each with the keys `name`, `age`, and `gift`."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "p9u4QttLRv"
+      },
+      "outputs": [],
+      "source": [
+        "# Your code for Problem 5 here\n",
+        "party_dict =\n",
+        "\n",
+        "\n",
+        "# Run this last line to check your answer:\n",
+        "check_problem_5(party_dict)"
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python",
+      "version": "3.x"
+    },
+    "colab": {
+      "provenance": [],
+      "include_colab_link": true
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
